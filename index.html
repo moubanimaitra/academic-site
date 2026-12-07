@@ -190,7 +190,7 @@
   .fieldwork-intro{
     max-width:60ch;
     color:var(--ink-soft);
-    margin:16px 0 0;
+    margin:16px auto 0;
   }
 
   /* ---------- FIELDWORK — PHOTOGRAPHY PORTFOLIO ---------- */
@@ -272,7 +272,6 @@
     font-size:0.92rem;
     line-height:1.6;
     color:var(--ink-soft);
-    max-width:66ch;
     text-align:justify;
     hyphens:auto;
   }
@@ -321,7 +320,10 @@
   }
   .cv-year{ display:block; font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--ink); }
   .cv-entry em{ font-style:italic; color:var(--ink); }
-  .cv-desc{ display:block; }
+  .cv-desc{ display:block; text-align:justify; hyphens:auto; }
+  .about-text{ min-width:0; }
+  .about-text p{ text-align:justify; hyphens:auto; }
+  .course-details p, .course-card p:not(.course-meta){ text-align:justify; hyphens:auto; }
   .cv-date{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--brass); }
 
   /* ---------- CV ---------- */
@@ -426,7 +428,7 @@
       <div class="about-photo-col">
         <img src="photos/profile.jpg" alt="Moubani Maitra" class="about-photo">
       </div>
-      <div style="max-width:60ch;">
+      <div class="about-text">
         <p style="color:var(--ink-soft); margin:0 0 16px;">I am a writer and social science researcher currently based in Zürich, Switzerland. My research lies at the intersection of critical political economy, the anthropology of the state, and citizen-state relations in South Asia. Drawing on several years of long-term ethnographic fieldwork, I examine how citizenship and democracy have evolved in contemporary India.</p>
         <p style="color:var(--ink-soft); margin:0 0 16px;">My PhD dissertation explores transformations in the Indian political economy since 2014, when the Bharatiya Janata Party (BJP) came to power. In particular, I focus on urban governance, land dispossession, civil society, public service delivery, and welfare policies.</p>
         <p style="color:var(--ink-soft); margin:0 0 16px;">I ground my analysis in empirical research while situating it within broader theoretical debates in political anthropology, political science, development studies, and urban studies. More broadly, I am interested in understanding the role of state institutions in a democracy: the interests and roles of state and non-state actors, the relationships between them, and the ways in which their interactions and institutional practices may contribute to democratic backsliding.</p>
@@ -579,8 +581,8 @@
     <div class="subblock">
       <p class="subhead">Conferences</p>
       <div class="cv-list">
-        <p class="cv-entry"><span class="cv-year">2026</span><span class="cv-desc"><em>British Association for South Asian Studies (BASAS) Conference 2026</em> <span class="cv-date">(12 Sep)</span></span></p>
-        <p class="cv-entry"><span class="cv-year">2026</span><span class="cv-desc"><em>European Association of Development Research and Training Institutes (EADI) Conference</em>, Institute of Development Policy, University of Antwerp <span class="cv-date">(20 Jun)</span></span></p>
+        <p class="cv-entry"><span class="cv-year">2026</span><span class="cv-desc"><em>British Association for South Asian Studies (BASAS) Conference 2026</em>, SOAS, University of London <span class="cv-date">(12 Sep)</span></span></p>
+        <p class="cv-entry"><span class="cv-year">2026</span><span class="cv-desc"><em>European Association of Development Research and Training Institutes (EADI) Conference</em>, Institute of Development Policy, University of Antwerp <span class="cv-date">(20 Jul)</span></span></p>
         <p class="cv-entry"><span class="cv-year">2026</span><span class="cv-desc"><em>European Urban Research Association (EURA) Conference</em>, Università Iuav di Venezia <span class="cv-date">(19 Jun)</span></span></p>
         <p class="cv-entry"><span class="cv-year">2026</span><span class="cv-desc"><em>Development Studies Association of Ireland (DSAI) Conference</em>, Trinity College Dublin <span class="cv-date">(15 Jan)</span></span></p>
         <p class="cv-entry"><span class="cv-year">2022</span><span class="cv-desc"><em>Annual South Asia Conference</em>, Ireland India Institute, Dublin City University <span class="cv-date">(29 Apr)</span></span></p>
