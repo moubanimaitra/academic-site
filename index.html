@@ -137,8 +137,30 @@
     object-fit:cover;
     object-position:center 55%;
     border-radius:2px;
-    margin:0 0 44px;
+    margin:0;
   }
+  .about-cover-fig{ margin:0 0 44px; }
+  .about-cover-fig figcaption{
+    margin-top:10px;
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.02em;
+    line-height:1.4;
+    color:var(--ink-soft);
+  }
+  .social-links{ display:flex; gap:12px; margin-top:40px; }
+  .social-links a{
+    width:42px; height:42px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--ink);
+    border-radius:var(--radius);
+    color:var(--ink);
+    text-decoration:none;
+    transition:background .2s ease, color .2s ease, transform .15s ease;
+  }
+  .social-links a:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
+  .social-links svg{ width:20px; height:20px; display:block; }
   .section-alt{ background:var(--paper-deep); }
   .section-head{ margin-bottom:44px; max-width:640px; margin:0 auto 44px; text-align:center; }
   .section-head h2{ font-size:2rem; margin-top:10px; }
@@ -346,20 +368,6 @@
   .cv-box p{ margin:6px 0 0; color:var(--ink-soft); max-width:50ch; }
 
   /* ---------- CONTACT ---------- */
-  .contact-block{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.88rem;
-    line-height:2;
-    color:var(--ink-soft);
-    border:1px solid var(--paper-line);
-    border-radius:var(--radius);
-    padding:28px 32px;
-    max-width:480px;
-    margin:0 auto;
-  }
-  .contact-block a{ color:var(--stamp); text-decoration:none; border-bottom:1px solid transparent; }
-  .contact-block a:hover{ border-color:var(--stamp); }
-  .contact-links{ margin-top:24px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
 
   footer{
     padding:32px 0 48px;
@@ -383,7 +391,8 @@
       height:64px; gap:0;
     }
     .about-section{ padding-top:120px; }
-    .about-cover{ aspect-ratio:16/9; margin-bottom:32px; }
+    .about-cover{ aspect-ratio:16/9; }
+    .about-cover-fig{ margin-bottom:32px; }
     .about-grid{ grid-template-columns:1fr; }
     .about-photo-grid{ grid-template-columns:1fr; }
     .about-photo{ max-width:220px; }
@@ -419,7 +428,7 @@
         <li><a href="#fieldwork">Fieldwork</a></li>
         <li><a href="#activities">Activities</a></li>
         <li><a href="#teaching">Teaching</a></li>
-        <li><a href="#contact">CV &amp; Contact</a></li>
+        <li><a href="#cv">CV</a></li>
       </ul>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">≡</button>
@@ -430,7 +439,10 @@
 
   <!-- ABOUT -->
   <section id="about" class="reveal about-section">
-    <img src="photos/cover.jpg" alt="A narrow lane in an informal settlement, with blue-painted houses and laundry strung across the street" class="about-cover">
+    <figure class="about-cover-fig">
+      <img src="photos/cover.jpg" alt="A narrow lane in an informal settlement, with blue-painted houses and laundry strung across the street" class="about-cover">
+      <figcaption>An informal settlement in Lucknow</figcaption>
+    </figure>
     <div class="section-head" style="margin:0 0 44px; text-align:left;">
       <h2>Moubani Maitra</h2>
     </div>
@@ -444,10 +456,21 @@
         <p style="color:var(--ink-soft); margin:0;">Methodologically, my research combines long-term ethnographic fieldwork with secondary sources, including government reports, newspaper coverage, policy documents, and academic literature. More broadly, I am interested in how majoritarian politics and market reforms reshape democratic institutions and outcomes through everyday interactions between citizens and the state. I examine the interests and practices of state and non-state actors, the relationships between them, and how institutional arrangements and everyday governance practices may contribute to democratic erosion and backsliding in contemporary India.</p>
       </div>
     </div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/moubani-maitra/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://x.com/MoubaniMaitra" target="_blank" rel="noopener" aria-label="X (Twitter) profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      </a>
+      <a href="mailto:moubani.maitra@uzh.ch" aria-label="Email Moubani Maitra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </a>
+    </div>
   </section>
 
   <!-- RESEARCH -->
-  <section id="research" class="section-alt reveal">
+  <section id="research" class="reveal">
     <div class="section-head">
       <h2>Research</h2>
     </div>
@@ -466,7 +489,7 @@
                 <span class="pub-hint-open">Hide abstract</span>
               </span>
             </summary>
-            <p class="pub-desc">Following the BJP’s consecutive electoral victories, its success has often been attributed to the implementation of welfare schemes. Central to these schemes is digitalisation and the promise of unmediated delivery through Direct Benefit Transfers (DBTs), a defining feature of what scholars term the BJP’s “New Welfarism.” This model combines the provision of goods such as housing, toilets, and gas connections through centrally sponsored schemes with digital technologies that facilitate direct transfers to beneficiaries’ bank accounts. The figure of the labharthi (beneficiary) has become central to welfare politics, reinforcing narratives that credit Prime Minister Narendra Modi for welfare delivery. This paper examines the Pradhan Mantri Awas Yojana (Urban) [PMAY(U)], a flagship housing scheme employing geo-tagging and staged cash transfers, to explore how applicants access welfare and become beneficiaries through interactions with state and non-state actors. Grounded in long-term ethnographic fieldwork in Uttar Pradesh, a key site of BJP governance, it examines a market-oriented model in which beneficiaries must mobilise resources and connections to complete house construction. Despite digitalisation and DBTs, brokerage continues to shape access, particularly for landless applicants, with local brokers and elected representatives mediating approvals. DBTs have also produced new intermediaries who extract rents, challenging claims of eliminating middlemen. Rather than expanding state capacity, digital welfare incorporates unelected private actors into delivery, diffusing accountability and creating new avenues for rent-seeking. These dynamics make access to formal entitlements contingent on political connections or payments, undermining democratic citizenship.</p>
+            <p class="pub-desc">Following the BJP’s consecutive electoral victories, its success has often been attributed to the implementation of welfare schemes. Central to these schemes is digitalisation and the promise of unmediated delivery through Direct Benefit Transfers (DBTs), a defining feature of what scholars term the BJP’s “New Welfarism.” This model combines the provision of goods such as housing, toilets, and gas connections provided through centrally sponsored schemes with digital technologies that facilitate direct transfers to beneficiaries’ bank accounts. The figure of the labharthi (beneficiary) has become central to welfare politics, reinforcing narratives that credit Prime Minister Narendra Modi for welfare delivery. This paper examines the Pradhan Mantri Awas Yojana (Urban) [PMAY(U)], a flagship housing scheme that employs geo-tagging and multi-stage cash transfers, to explore how applicants access welfare and become beneficiaries through interactions with state and non-state actors. Grounded in long-term ethnographic fieldwork in Uttar Pradesh, a key site of BJP governance, it examines a market-oriented model in which beneficiaries must mobilise resources and connections to complete house construction. Despite digitalisation and DBTs, brokerage continues to shape access, particularly for landless applicants, with local brokers and elected representatives mediating early stage approvals. DBTs have also produced new intermediaries who extract rents, challenging claims of eliminating middlemen. Rather than expanding state capacity, digital welfare incorporates unelected private actors into delivery, diffusing accountability and creating new avenues for rent-seeking. These dynamics make access to formal entitlements contingent on political connections and/or illicit payments, undermining democratic citizenship.</p>
           </details>
         </span>
         <span class="stamp-badge">Draft</span>
@@ -523,7 +546,7 @@
                 <span class="pub-hint-open">Hide abstract</span>
               </span>
             </summary>
-            <p class="pub-desc">Evictions and home demolitions have increased significantly across India in recent years. Uttar Pradesh has witnessed a similar trend, with successive HLRN reports indicating a steady rise in demolitions since 2017. Against this backdrop, the bulldozer has emerged as a prominent political symbol in the rhetoric and election campaigns of BJP politicians, particularly in Uttar Pradesh. Drawing on the eviction of a Muslim-majority neighbourhood in Lucknow, the capital of Uttar Pradesh, this paper examines eviction across three phases: before, during, and after displacement. It argues that eviction cannot be understood merely as material and spatial displacement, or solely through the frameworks of ethno-nationalist politics and neoliberal urban restructuring. Rather, it is a broader political process involving legal legitimisation, the production of residents’ compliance, and the consolidation of new forms of exclusion. The paper demonstrates that despite following formal legal procedures and providing alternative housing, the eviction resulted in the political disenfranchisement of the displaced population. Alongside their spatial relocation, residents’ names were deleted from electoral rolls during the Special Intensive Revision (SIR) exercise. The case thus reveals how legal and welfare-oriented interventions can simultaneously facilitate displacement and electoral exclusion, raising critical questions about the relationship between urban dispossession, citizenship, and democracy.</p>
+            <p class="pub-desc">Evictions and home demolitions have increased significantly across India in recent years. Uttar Pradesh has witnessed a similar trend, with successive Housing and Land Rights Network (HLRN) reports indicating a steady rise in demolitions since 2017. Against this backdrop, the bulldozer has emerged as a prominent political symbol in the election campaigns of BJP politicians, particularly in Uttar Pradesh. Drawing on the eviction of a Muslim-majority neighbourhood in Lucknow, the capital of Uttar Pradesh, this paper examines eviction across three phases: before, during, and after displacement. It argues that eviction cannot be understood merely as material and spatial displacement, or solely through the frameworks of ethno-nationalist politics and neoliberal urban restructuring. Rather, it is a broader political process involving legal legitimisation, the production of residents’ compliance, and the consolidation of new forms of exclusion. The paper demonstrates that despite following formal legal procedures and providing alternative housing, the eviction resulted in the political disenfranchisement of the displaced population. Alongside their spatial relocation, residents’ names were deleted from electoral rolls during the Special Intensive Revision (SIR) exercise. The case thus reveals how legal and welfare-oriented interventions can simultaneously facilitate displacement and electoral exclusion, raising critical questions about the relationship between urban dispossession, citizenship, and democracy.</p>
           </details>
         </span>
         <span class="stamp-badge">Draft</span>
@@ -621,7 +644,9 @@
         <p class="course-meta">Course Curator &amp; Lecturer · Fall 2026</p>
         <details class="course-details">
           <summary class="btn btn-ghost course-desc-btn">Course Description</summary>
-          <p>This course offers a critical, ethnographically grounded introduction to urban India, examining the social, political, and economic dynamics that produce inequality and exclusion in Indian cities. Key themes include the formal-informal divide, informal settlements, land rights and housing, precarious labour and the gig economy, welfare politics, the urban middle class, and questions of environment, gender, and citizenship. Drawing on case studies from Delhi, Mumbai, Hyderabad, and Bengaluru, the course situates these debates within specific political economy contexts while enabling comparative insight across urban India. It is suited to students in urban studies, anthropology, sociology, development studies, and social policy.</p>
+          <p>This course offers a critical introduction to urban India, with a strong emphasis on ethnographic scholarship to understand the social, political, and economic dynamics shaping Indian cities. Through grounded and empirically rich studies, students will gain a nuanced understanding of everyday life in urban India and the structures that produce inequality and exclusion.</p>
+          <p>The key themes and topics that will be explored in the course include the formal-informal divide; informal settlements (often labelled as “slums”); land rights and housing; informal and precarious labour, including emerging debates on the gig economy; welfare politics; critically examining the Indian urban middle class; and questions of environment, gender, and urban citizenship. The course draws on case studies from cities such as Delhi, Mumbai, Hyderabad, and Bengaluru to situate these issues within specific political economy contexts and also will enable comparative insights across urban India.</p>
+          <p>By engaging critically with narratives of urbanisation and development, the course encourages students to analyse how power and everyday practices shape urban experiences in Global South cities. It is particularly suited for students interested in urban studies, anthropology, sociology, development studies, social policy, and those considering academic research or professional engagement with urban issues.</p>
         </details>
         <div class="tags">
           <span class="tag">urban India</span>
@@ -635,27 +660,16 @@
     </div>
   </section>
 
-  <!-- CV & CONTACT -->
-  <section id="contact" class="section-alt reveal">
+  <!-- CV -->
+  <section id="cv" class="section-alt reveal">
     <div class="section-head">
-      <h2>CV &amp; Contact</h2>
+      <h2>CV</h2>
     </div>
     <div class="cv-box">
       <div>
         <h3 style="font-size:1.1rem;">Academic Record</h3>
       </div>
       <a class="btn btn-primary" href="#" download>Download CV (PDF)</a>
-    </div>
-    <p style="color:var(--ink-soft); text-align:center; margin:36px auto 22px; max-width:56ch;">Feel free to get in touch for consultancy work, academic collaborations, or simply to talk through ideas over coffee.</p>
-    <div class="contact-block">
-      <div>NAME&nbsp;&nbsp;&nbsp;&nbsp;Moubani Maitra</div>
-      <div>EMAIL&nbsp;&nbsp;&nbsp;<a href="mailto:moubani.maitra@uzh.ch">moubani.maitra@uzh.ch</a></div>
-      <div>OFFICE&nbsp;&nbsp;Rämistrasse 59, 8001 Zürich</div>
-      <div class="contact-links">
-        <span class="tag">ORCID</span>
-        <span class="tag">Google Scholar</span>
-        <span class="tag">Academia.edu</span>
-      </div>
     </div>
   </section>
 
