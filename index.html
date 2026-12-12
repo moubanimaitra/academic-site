@@ -218,11 +218,6 @@
   /* ---------- FIELDWORK ---------- */
   .fieldwork{ background:var(--paper); color:var(--ink); }
   .fieldwork h2{ color:var(--ink); }
-  .fieldwork-intro{
-    max-width:60ch;
-    color:var(--ink-soft);
-    margin:16px auto 0;
-  }
 
   /* ---------- FIELDWORK — PHOTOGRAPHY PORTFOLIO ---------- */
   .photo-portfolio{
@@ -236,7 +231,7 @@
   .photo-portfolio figure{
     margin:0;
   }
-  .photo-portfolio figure:last-child{
+  .photo-portfolio figure:first-child{
     grid-column:1 / -1;
   }
   .photo-portfolio img{
@@ -559,9 +554,12 @@
     <div class="section-head">
       <h2>Fieldwork</h2>
       <p style="font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.03em; color:var(--ink-soft); margin-top:14px;">Uttar Pradesh, 2023 onwards</p>
-      <p class="fieldwork-intro">Alongside the written research, photography has become part of how I document and think through fieldwork — a selection of images from the field below.</p>
     </div>
     <div class="photo-portfolio">
+      <figure>
+        <img src="photos/photo13.jpg" alt="Billboard advertising the state's free ration scheme, featuring the Uttar Pradesh Chief Minister and Prime Minister">
+        <figcaption>State welfare billboard about the free ration scheme</figcaption>
+      </figure>
       <figure>
         <img src="photos/photo1.jpg" alt="Woman plastering the wall of a mud home, village Uttar Pradesh">
         <figcaption>Woman and her kutcha house in an informal settlement, Lucknow</figcaption>
@@ -591,14 +589,14 @@
         <figcaption>PMAY Resettlement Colony</figcaption>
       </figure>
       <figure>
-        <img src="photos/photo13.jpg" alt="Billboard advertising the state's free ration scheme, featuring the Uttar Pradesh Chief Minister and Prime Minister">
-        <figcaption>State welfare billboard about the free ration scheme</figcaption>
+        <img src="photos/photo14.jpg" alt="A paved lane in an informal settlement, with a teal wall, clothes drying on a line, a parked motorbike and a small snack shop">
+        <figcaption>An informal settlement in Lucknow</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- ACTIVITIES -->
-  <section id="activities" class="section-alt reveal">
+  <section id="activities" class="reveal">
     <div class="section-head">
       <h2>Activities</h2>
     </div>
@@ -661,7 +659,7 @@
   </section>
 
   <!-- CV -->
-  <section id="cv" class="section-alt reveal">
+  <section id="cv" class="reveal">
     <div class="section-head">
       <h2>CV</h2>
     </div>
