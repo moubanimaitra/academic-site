@@ -224,15 +224,17 @@
     max-width:1000px;
     margin:0 auto;
     display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:40px 28px;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:28px;
     align-items:start;
+  }
+  .photo-col{
+    display:flex;
+    flex-direction:column;
+    gap:32px;
   }
   .photo-portfolio figure{
     margin:0;
-  }
-  .photo-portfolio figure:first-child{
-    grid-column:1 / -1;
   }
   .photo-portfolio img{
     display:block;
@@ -391,7 +393,8 @@
     .about-grid{ grid-template-columns:1fr; }
     .about-photo-grid{ grid-template-columns:1fr; }
     .about-photo{ max-width:220px; }
-    .photo-portfolio{ gap:28px 18px; }
+    .photo-portfolio{ gap:18px; }
+    .photo-col{ gap:24px; }
     .tabs{ display:none; }
     .nav-toggle{ display:inline-flex; }
     .tabs.open{
@@ -403,7 +406,7 @@
   }
 
   @media (max-width: 520px){
-    .photo-portfolio{ grid-template-columns:1fr; }
+    .photo-portfolio{ grid-template-columns:1fr; gap:24px; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -556,6 +559,7 @@
       <p style="font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.03em; color:var(--ink-soft); margin-top:14px;">Uttar Pradesh, 2023 onwards</p>
     </div>
     <div class="photo-portfolio">
+      <div class="photo-col">
       <figure>
         <img src="photos/photo13.jpg" alt="Billboard advertising the state's free ration scheme, featuring the Uttar Pradesh Chief Minister and Prime Minister">
         <figcaption>State welfare billboard about the free ration scheme</figcaption>
@@ -565,33 +569,40 @@
         <figcaption>Woman and her kutcha house in an informal settlement, Lucknow</figcaption>
       </figure>
       <figure>
+        <img src="photos/photo8.jpg" alt="Close-up of hands doing informal metalwork and repair">
+        <figcaption>Mazdoor ke haath (hands of a labourer)</figcaption>
+      </figure>
+      <figure>
         <img src="photos/photo2.jpg" alt="Two goats resting against a brick wall">
         <figcaption>Animals reared for livestock</figcaption>
       </figure>
       <figure>
-        <img src="photos/photo3.jpg" alt="A cow standing beneath a clothesline of drying laundry">
-        <figcaption>A cow beneath a clothesline</figcaption>
+        <img src="photos/photo10.jpg" alt="Fieldwork photograph, Uttar Pradesh">
+        <figcaption>Charpai</figcaption>
+      </figure>
+      </div>
+      <div class="photo-col">
+      <figure>
+        <img src="photos/photo15.jpg" alt="Tehsil Bilgram (Hardoi) government office building seen through trees, with motorbikes and cycles parked outside">
+        <figcaption>Tehsil in Hardoi</figcaption>
       </figure>
       <figure>
         <img src="photos/photo5.jpg" alt="Woman entering a brick and tarp dwelling">
         <figcaption>A woman entering her brick makeshift home, in Hardoi</figcaption>
       </figure>
       <figure>
-        <img src="photos/photo8.jpg" alt="Close-up of hands doing informal metalwork and repair">
-        <figcaption>Mazdoor ke haath (hands of a labourer)</figcaption>
-      </figure>
-      <figure>
-        <img src="photos/photo10.jpg" alt="Fieldwork photograph, Uttar Pradesh">
-        <figcaption>Charpai</figcaption>
-      </figure>
-      <figure>
-        <img src="photos/photo11.jpg" alt="PMAY resettlement colony housing blocks">
-        <figcaption>PMAY Resettlement Colony</figcaption>
+        <img src="photos/photo3.jpg" alt="A cow standing beneath a clothesline of drying laundry">
+        <figcaption>A cow beneath a clothesline</figcaption>
       </figure>
       <figure>
         <img src="photos/photo14.jpg" alt="A paved lane in an informal settlement, with a teal wall, clothes drying on a line, a parked motorbike and a small snack shop">
         <figcaption>An informal settlement in Lucknow</figcaption>
       </figure>
+      <figure>
+        <img src="photos/photo11.jpg" alt="PMAY resettlement colony housing blocks">
+        <figcaption>PMAY Resettlement Colony</figcaption>
+      </figure>
+      </div>
     </div>
   </section>
 
