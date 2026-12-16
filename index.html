@@ -25,7 +25,6 @@
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
   body{
     margin:0;
     background:var(--paper);
@@ -129,7 +128,10 @@
 
   /* ---------- SECTION SHELL ---------- */
   section{ padding:56px 0; }
-  .about-section{ padding-top:56px; }
+  .view{ padding:64px 0; min-height:calc(100vh - 130px); }
+  .js-views .view{ display:none; }
+  .js-views .view.active{ display:block; animation:viewIn .4s ease; }
+  @keyframes viewIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
   .about-cover{
     display:block;
     width:100%;
@@ -165,8 +167,6 @@
   .section-head{ margin-bottom:44px; max-width:640px; margin:0 auto 44px; text-align:center; }
   .section-head h2{ font-size:2rem; margin-top:10px; }
 
-  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
-  .reveal.in{ opacity:1; transform:translateY(0); }
 
   /* ---------- ABOUT ---------- */
   .about-photo-grid{ display:grid; grid-template-columns:260px 1fr; gap:48px; align-items:start; }
@@ -376,7 +376,7 @@
       flex-direction:row; align-items:center; justify-content:space-between;
       height:64px; gap:0;
     }
-    .about-section{ padding-top:120px; }
+    .view{ padding-top:104px; }
     .about-cover{ aspect-ratio:16/9; }
     .about-cover-fig{ margin-bottom:32px; }
     .about-grid{ grid-template-columns:1fr; }
@@ -399,9 +399,10 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .reveal{ opacity:1; transform:none; transition:none; }
+    .js-views .view.active{ animation:none; }
   }
 </style>
+<script>document.documentElement.classList.add('js-views');</script>
 </head>
 <body>
 
@@ -425,7 +426,7 @@
 <main class="wrap">
 
   <!-- ABOUT -->
-  <section id="about" class="reveal about-section">
+  <section id="about" class="view about-section">
     <figure class="about-cover-fig">
       <img src="photos/cover.jpg" alt="A narrow lane in an informal settlement, with blue-painted houses and laundry strung across the street" class="about-cover">
       <figcaption>An informal settlement in Lucknow</figcaption>
@@ -457,7 +458,7 @@
   </section>
 
   <!-- RESEARCH -->
-  <section id="research" class="reveal">
+  <section id="research" class="view">
     <div class="section-head">
       <h2>Research</h2>
     </div>
@@ -538,7 +539,7 @@
   </section>
 
   <!-- FIELDWORK -->
-  <section id="fieldwork" class="fieldwork">
+  <section id="fieldwork" class="view fieldwork">
     <div class="section-head">
       <h2>Fieldwork</h2>
       <p style="font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.03em; color:var(--ink-soft); margin-top:14px;">Uttar Pradesh, 2023 onwards</p>
@@ -592,7 +593,7 @@
   </section>
 
   <!-- ACTIVITIES -->
-  <section id="activities" class="reveal">
+  <section id="activities" class="view">
     <div class="section-head">
       <h2>Activities</h2>
     </div>
@@ -621,7 +622,7 @@
   </section>
 
   <!-- TEACHING -->
-  <section id="teaching" class="reveal">
+  <section id="teaching" class="view">
     <div class="section-head">
       <h2>Teaching &amp; Programme Coordination</h2>
     </div>
@@ -655,7 +656,7 @@
   </section>
 
   <!-- CV -->
-  <section id="cv" class="reveal">
+  <section id="cv" class="view">
     <div class="section-head">
       <h2>CV</h2>
     </div>
@@ -674,24 +675,42 @@
 </footer>
 
 <script>
-  const toggle = document.getElementById('navToggle');
-  const tabs = document.getElementById('tabs');
-  toggle.addEventListener('click', () => tabs.classList.toggle('open'));
-  tabs.querySelectorAll('a').forEach(a => a.addEventListener('click', () => tabs.classList.remove('open')));
+  try {
+    const toggle = document.getElementById('navToggle');
+    const tabs = document.getElementById('tabs');
+    const links = Array.from(tabs.querySelectorAll('a'));
+    toggle.addEventListener('click', () => tabs.classList.toggle('open'));
+    links.forEach(a => a.addEventListener('click', () => tabs.classList.remove('open')));
 
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window){
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting){
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => io.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('in'));
+    const views = Array.from(document.querySelectorAll('.view'));
+    const ids = views.map(v => v.id);
+    const labels = {};
+    links.forEach(a => { labels[a.getAttribute('href').slice(1)] = a.textContent.trim(); });
+    const baseTitle = document.title;
+    let current = null;
+
+    function show(id){
+      if (!ids.includes(id)) return false;
+      views.forEach(v => v.classList.toggle('active', v.id === id));
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      document.title = (id === 'about' || !labels[id]) ? baseTitle : labels[id] + ' \u2014 Moubani Maitra';
+      current = id;
+      return true;
+    }
+
+    function route(){
+      const id = decodeURIComponent(location.hash.replace('#', ''));
+      if (show(id)) {
+        window.scrollTo(0, 0);
+      } else if (!current) {
+        show('about');
+      }
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+  } catch (err) {
+    document.documentElement.classList.remove('js-views');
   }
 </script>
 
