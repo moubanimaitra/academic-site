@@ -123,8 +123,6 @@
   }
   .btn-primary{ background:var(--stamp); color:var(--paper); }
   .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 14px rgba(156,43,52,0.28); }
-  .btn-ghost{ border:1px solid var(--ink); color:var(--ink); background:none; }
-  .btn-ghost:hover{ transform:translateY(-2px); background:var(--ink); color:var(--paper); }
 
   /* ---------- SECTION SHELL ---------- */
   section{ padding:56px 0; }
@@ -294,23 +292,6 @@
   }
 
   /* ---------- TEACHING ---------- */
-  .course-card{
-    max-width:640px;
-    margin:0 auto;
-  }
-  .course-card h3{ font-size:1.4rem; line-height:1.32; margin:0 0 8px; font-style:italic; font-weight:500; text-align:center; }
-  .course-card .course-meta{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.03em; color:var(--ink-soft); margin:0 0 20px; text-align:center; }
-  .course-card p:not(.course-meta){ color:var(--ink-soft); margin:0 0 16px; }
-  .course-card .tags{ margin-top:6px; justify-content:center; }
-  .course-card .coord-line{ text-align:center; margin:0; color:var(--ink-soft); }
-  .course-details{ text-align:center; margin:0 0 20px; }
-  .course-desc-btn{
-    display:inline-block;
-    list-style:none;
-    cursor:pointer;
-  }
-  .course-desc-btn::-webkit-details-marker{ display:none; }
-  .course-details p{ text-align:left; margin-top:18px !important; }
 
   /* ---------- SUB-BLOCKS (Activities, Coordination) ---------- */
   .subblock{ margin-bottom:16px; }
@@ -341,7 +322,6 @@
   .cv-desc{ display:block; text-align:justify; hyphens:auto; }
   .about-text{ min-width:0; }
   .about-text p{ text-align:justify; hyphens:auto; }
-  .course-details p, .course-card p:not(.course-meta){ text-align:justify; hyphens:auto; }
   .cv-date{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--brass); }
 
   /* ---------- CV ---------- */
@@ -442,7 +422,7 @@
       <div class="about-text">
         <p style="color:var(--ink-soft); margin:0 0 16px;">I am a social science researcher currently based in Zürich, Switzerland. My research lies at the intersection of critical political economy, the anthropology of the state, and citizen–state relations in South Asia. Drawing on several years of long-term ethnographic fieldwork, I examine transformations in citizenship, democracy, and state–society relations in contemporary India.</p>
         <p style="color:var(--ink-soft); margin:0 0 16px;">My doctoral research investigates changes in the Indian political economy since 2014, when the Bharatiya Janata Party (BJP) came to power. In particular, I focus on privatisation, informality, urban governance, land dispossession, civil society, and welfare politics. I explore how these processes shape citizens’ relationships with state institutions, their access to resources and entitlements, and their capacity to make claims on the state.</p>
-        <p style="color:var(--ink-soft); margin:0;">Methodologically, my research combines long-term ethnographic fieldwork with secondary sources, including government reports, newspaper coverage, policy documents, and academic literature. More broadly, I am interested in how majoritarian politics and market reforms reshape democratic institutions and outcomes through everyday interactions between citizens and the state. I examine the interests and practices of state and non-state actors, the relationships between them, and how new institutional arrangements and everyday governance practices may contribute to democratic erosion and backsliding in contemporary India.</p>
+        <p style="color:var(--ink-soft); margin:0;">Methodologically, my research combines long-term ethnographic fieldwork with secondary sources, including government reports, newspaper coverage, policy documents, and academic literature. More broadly, I am interested in how majoritarian politics and market reforms reshape democratic institutions and outcomes through everyday interactions between citizens and the state. I examine how new institutional arrangements and everyday governance practices may contribute to democratic erosion and backsliding in contemporary India.</p>
       </div>
     </div>
     <div class="social-links">
@@ -627,34 +607,41 @@
     <div class="section-head">
       <h2>Courses Taught</h2>
     </div>
-    <article class="course-card">
-        <h3>Critical Perspectives on Urban India</h3>
-        <p class="course-meta">Lecturer · Fall 2026</p>
-        <details class="course-details">
-          <summary class="btn btn-ghost course-desc-btn">Course Description</summary>
-          <p>This course offers a critical introduction to urban India, with a strong emphasis on ethnographic scholarship to understand the social, political, and economic dynamics shaping Indian cities. Through grounded and empirically rich studies, students will gain a nuanced understanding of everyday life in urban India and the structures that produce inequality and exclusion.</p>
-          <p>The key themes and topics that will be explored in the course include the formal-informal divide; informal settlements (often labelled as “slums”); land rights and housing; informal and precarious labour, including emerging debates on the gig economy; welfare politics; critically examining the Indian urban middle class; and questions of environment, gender, and urban citizenship. The course draws on case studies from cities such as Delhi, Mumbai, Hyderabad, and Bengaluru to situate these issues within specific political economy contexts and also will enable comparative insights across urban India.</p>
-          <p>By engaging critically with narratives of urbanisation and development, the course encourages students to analyse how power and everyday practices shape urban experiences in Global South cities. It is particularly suited for students interested in urban studies, anthropology, sociology, development studies, social policy, and those considering academic research or professional engagement with urban issues.</p>
-        </details>
-        <div class="tags">
-          <span class="tag">urban India</span>
-          <span class="tag">informality</span>
-          <span class="tag">land &amp; housing</span>
-          <span class="tag">gig economy</span>
-          <span class="tag">welfare politics</span>
-          <span class="tag">urban citizenship</span>
-        </div>
-      </article>
+    <ul class="ledger">
+      <li class="pub">
+        <span class="pub-num">01</span>
+        <span>
+          <details class="pub-details">
+            <summary>
+              <span>
+                <span class="pub-title">Critical Perspectives on Urban India</span>
+                <span class="pub-meta">Lecturer · Fall 2026</span>
+              </span>
+              <span class="pub-hint">
+                <span class="pub-hint-closed">Read description</span>
+                <span class="pub-hint-open">Hide description</span>
+              </span>
+            </summary>
+            <p class="pub-desc">This course offers a critical introduction to urban India, with a strong emphasis on ethnographic scholarship to understand the social, political, and economic dynamics shaping Indian cities. Through grounded and empirically rich studies, students will gain a nuanced understanding of everyday life in urban India and the structures that produce inequality and exclusion.</p>
+            <p class="pub-desc">The key themes and topics that will be explored in the course include the formal-informal divide; informal settlements (often labelled as “slums”); land rights and housing; informal and precarious labour, including emerging debates on the gig economy; welfare politics; critically examining the Indian urban middle class; and questions of environment, gender, and urban citizenship. The course draws on case studies from cities such as Delhi, Mumbai, Hyderabad, and Bengaluru to situate these issues within specific political economy contexts and also will enable comparative insights across urban India.</p>
+            <p class="pub-desc">By engaging critically with narratives of urbanisation and development, the course encourages students to analyse how power and everyday practices shape urban experiences in Global South cities. It is particularly suited for students interested in urban studies, anthropology, sociology, development studies, social policy, and those considering academic research or professional engagement with urban issues.</p>
+          </details>
+        </span>
+      </li>
+    </ul>
 
     <div class="section-head" style="margin-top:72px;">
       <h2>Other</h2>
     </div>
-    <div class="subblock">
-      <p class="subhead">Programme Coordination</p>
-      <article class="course-card">
-        <p class="coord-line">Administrative Coordinator, MA in <em>Modern Asian and Middle Eastern Studies</em>, Institute of Asian and Oriental Studies, University of Zurich <span class="cv-date">(Fall 2022, Fall 2023, Fall 2024, Fall 2025, Fall 2026)</span></p>
-      </article>
-    </div>
+    <ul class="ledger">
+      <li class="pub">
+        <span class="pub-num">01</span>
+        <span>
+          <span class="pub-title">Programme Coordination</span>
+          <span class="pub-meta">Administrative Coordinator, MA in Modern Asian and Middle Eastern Studies, Institute of Asian and Oriental Studies, University of Zurich (Fall 2022, Fall 2023, Fall 2024, Fall 2025, Fall 2026)</span>
+        </span>
+      </li>
+    </ul>
   </section>
 
   <!-- CV -->
